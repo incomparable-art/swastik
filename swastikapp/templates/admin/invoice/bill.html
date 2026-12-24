@@ -325,17 +325,23 @@
 
         <div class="row">
             <input type="text" id="invoice" placeholder="Invoice No." oninput="formData()">
-            <input type="date" id="date" oninput="formData()">
+            <input type="text" id="date" placeholder="Invoice Date" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" oninput="formData()"/>
             <input type="text" id="place" placeholder="Place of Supply" oninput="formData()">
             <input type="text" id="reverse" placeholder="Reverse Charge" oninput="formData()">
-            <input type="text" id="gr" placeholder="GR/RR No." oninput="formData()">
+
         </div>
 
         <div class="row">
             <input type="text" id="transport" placeholder="Transport" oninput="formData()">
             <input type="text" id="vehicle" placeholder="Vehicle No." oninput="formData()">
+            <input type="text" id="gr" placeholder="GR/RR No." oninput="formData()">
             <input type="text" id="station" placeholder="Station" oninput="formData()">
+        </div>
+        <div class="row">
+
             <input type="text" id="bill" placeholder="E-Way Bill No." oninput="formData()">
+            <input type="text" id="po_no" placeholder="PO Number" oninput="formData()">
+            <input type="text" id="po_date" placeholder="PO Date" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" oninput="formData()"/>
         </div>
 
         <hr>
@@ -395,6 +401,8 @@
                     <tr><td class="no-border">Vehicle No.</td><td class="no-border">:</td><td id="vehicle1" class="no-border" contenteditable="true"></td></tr>
                     <tr><td class="no-border">Station</td><td class="no-border">:</td><td id="station1" class="no-border" contenteditable="true"></td></tr>
                     <tr><td class="no-border">E-Way Bill No.</td><td class="no-border" contenteditable="true">:</td><td id="bill1" class="no-border" contenteditable="true"></td></tr>
+                    <tr><td class="no-border">P.O. No.</td><td class="no-border" contenteditable="true">:</td><td id="po_no1" class="no-border" contenteditable="true"></td></tr>
+                    <tr><td class="no-border">P.O. Date</td><td class="no-border" contenteditable="true">:</td><td id="po_date1" class="no-border" contenteditable="true"></td></tr>
                 </table>
             </td>
         </tr>
@@ -620,6 +628,8 @@
         let transport = String(document.getElementById("transport").value) || 'NA';
         let station = String(document.getElementById("station").value) || 'NA';
         let bill = String(document.getElementById("bill").value) || 'NA';
+        let po_no = String(document.getElementById("po_no").value) || 'NA';
+        let po_date = String(document.getElementById("po_date").value) || 'NA';
 
         // Display values
         document.getElementById("invoice1").textContent = invoice;
@@ -631,6 +641,8 @@
         document.getElementById("transport1").textContent = transport;
         document.getElementById("station1").textContent = station;
         document.getElementById("bill1").textContent = bill;
+        document.getElementById("po_no1").textContent = po_no;
+        document.getElementById("po_date1").textContent = po_date;
 
     }
 
